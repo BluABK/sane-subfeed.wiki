@@ -1,8 +1,17 @@
-# Overriding/Modifying youtube_dl options #
+# Overriding/Modifying youtube-dl options #
 
-You can add overrides to the youtube_dl option in the config.ini section [Youtube-dl_opts]
+You can add overrides to the youtube-dl option in the config.ini section `[Youtube-dl_opts]`
 
-## Example ##
+### Workaround when merging to MPEG-4 ###
+
+If you set `merge_output_format = mp4` there's currently a workaround for incompatible merges which will tackle it as follows:
+  1. Attempt to encode the audio to AAC (pretty much the only audio codec an MPEG4 supports).
+  2. Attempt to encode video to h264 (Necessary in cases where video is VP9 or other non-h264)
+  3. Worst case scenario: Encode both audio and video to above formats (will take a very long time and consume all your CPU)
+
+There's a planned workaround that makes youtube-dl pick _lossier _MPEG4 (or MPEG4-compatible) sources, but for the time being this is the best you'll get. If we didn't have this workaround youtube-dl would just be left to crash, leaving you with un-merged formats and a 0-byte .mp4 file.
+
+## Example config ##
 ```ini
 [Youtube-dl_opts]
 merge_output_format = mkv
